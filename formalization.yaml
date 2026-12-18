@@ -1,0 +1,93 @@
+version: "v0.4"
+project:
+  name: "Exact Gaussian shape for the logarithmic gradient functional on the square"
+  description: >-
+    On the open unit square, every separately nondecreasing function into
+    [0,1] has almost everywhere defined partial derivatives. The positive
+    part of the logarithm of their product is integrable. With log zero
+    equal to minus infinity, the integral is at most minus the natural
+    logarithm of two. The unique maximizer at every interior point is the
+    standard normal CDF of the sum of the two probit coordinates divided
+    by the square root of two. No boundary values are prescribed.
+  authors: ["Benoit Vignali"]
+  responsible_maintainers: ["Benoit Vignali"]
+  author_identifiers:
+    - name: "Benoit Vignali"
+      orcid: "0009-0007-3541-4077"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR", "math.CO"]
+  msc2020: ["60F10", "06A07", "49K20"]
+
+sources:
+  - title: "Who is born first? Limit shapes for uniform linear extensions of sprinkled causal sets"
+    authors: ["Benoit Vignali"]
+    id: "doi:10.5281/zenodo.25382130"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25382130 (version 1, 18 December 2026), Theorem 8.2, Sections 8.1–8.3, pp. 85–87"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: >-
+      The original mathematical result is stated in this paper.
+      The proof retains the probit coordinates and logarithmic tangent inequality
+      and replaces the singular-measure argument by estimates for increments.
+related_formalizations: []
+
+status:
+  scope: >-
+    Full Theorem 8.2, including attainment, pointwise uniqueness and the
+    extended integral. The supporting argument does not require the separate
+    Lebesgue–Stieltjes identity of Lemma 8.1. No other result in the manuscript
+    is claimed here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["ChatGPT (GPT-6)"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Read the supplied manuscript, inspected Mathlib v4.36.0, developed and
+        compiled Lean proofs, checked the exported declarations and tested
+        consequences of the statement. Tactics include simp, fun_prop,
+        field_simp, ring, linarith and positivity.
+      prompting_notes: >-
+        The user supplied the source, theorem, proof outline, desired scope,
+        technical restrictions and a request for a separate fidelity check.
+  spend_usd: "not tracked"
+  notes: >-
+    ChatGPT wrote the Lean development and project documentation in this
+    snapshot. No subsequent manual modification or human review is claimed.
+
+fidelity:
+  divergences: >-
+    No known change of hypotheses, conclusion or domain. Functions are total
+    on the plane with unrestricted values off the open square. A guarded real
+    integral takes values in EReal. Its equality to the integral of the
+    positive part minus the extended integral of the negative part is proved.
+    The diagonal finite-difference and interval arguments are proof adaptations.
+
+review:
+  status: "not yet reviewed"
+  reviewers: []
+  notes: >-
+    The generating agent checked the correspondence with the manuscript and
+    tested the constant-function case, the domain, attainment and pointwise
+    uniqueness. No independent human assessment has been reported.
+
+alignment:
+  namespace: Shape
+  statements:
+    - source: "Theorem 8.2"
+      lean: Shape.exact_shape
+      module: Solution
+      status: proved
+      note: >-
+        The single compared theorem gives admissibility of the maximizer,
+        almost everywhere differentiability, measurability and integrability
+        conclusions, the signed integral identity, the sharp bound and the
+        equality criterion on the entire open square.
