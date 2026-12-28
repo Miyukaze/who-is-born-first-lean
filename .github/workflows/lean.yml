@@ -1,0 +1,42 @@
+name: Lean
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build and compare the statements
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Builds the library, Challenge and Solution, with the Mathlib cache.
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          build: true
+          use-mathlib-cache: true
+          use-github-cache: false
+      - name: Install the sandbox used by lake comparator
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      # Checks that Solution proves the statements of Challenge, with the
+      # axioms propext, Classical.choice and Quot.sound only.
+      - name: Compare Solution with Challenge
+        run: |
+          # elan does not expose the independent kernel nanoda_bin of the toolchain.
+          export PATH="$PATH:$(lean --print-prefix)/bin"
+          lake comparator
