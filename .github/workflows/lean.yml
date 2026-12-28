@@ -36,4 +36,7 @@ jobs:
       # Checks that Solution proves the statements of Challenge, with the
       # axioms propext, Classical.choice and Quot.sound only.
       - name: Compare Solution with Challenge
-        run: lake comparator
+        run: |
+          # elan does not expose the independent kernel nanoda_bin of the toolchain.
+          export PATH="$PATH:$(lean --print-prefix)/bin"
+          lake comparator
