@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite the article and this software."
+type: software
+title: "Lean 4 formalization of Theorem 8.2 of “Who is born first?”"
+version: 1.0.0
+date-released: 2026-12-28
+license: Apache-2.0
+repository-code: "https://github.com/Miyukaze/who-is-born-first-lean"
+url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000240&version=1"
+keywords:
+  - Lean 4
+  - formal verification
+  - linear extensions
+  - causal sets
+  - limit shapes
+authors:
+  - family-names: Vignali
+    given-names: Benoit
+    orcid: "https://orcid.org/0009-0007-3541-4077"
+    affiliation: "Independent researcher, France"
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Who is born first? Limit shapes for uniform linear extensions of sprinkled causal sets"
+  year: 2026
+  month: 12
+  doi: 10.5281/zenodo.25382129
+  url: "https://doi.org/10.5281/zenodo.25382129"
+  publisher:
+    name: Zenodo
+  authors:
+    - family-names: Vignali
+      given-names: Benoit
+      orcid: "https://orcid.org/0009-0007-3541-4077"
+      affiliation: "Independent researcher, France"
